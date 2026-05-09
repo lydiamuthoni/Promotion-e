@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EcoCash Super App | REGISTER & WIN $150</title>
+    <!-- Tailwind + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        body { overflow-x: hidden; background: #0f172a; }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #007bff, #003d7a);
+        }
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.2);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { left: -150%; }
+            100% { left: 150%; }
+        }
+        /* make all register buttons have pointer cursor */
+        .register-link-btn {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .register-link-btn:active {
+            transform: scale(0.97);
+        }
+        /* smooth hover */
+        button, .cursor-pointer-btn {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+
+    <!-- Falling animation container -->
+    <div id="animation-container"></div>
+
+    <!-- =================== -->
+    <!-- 1. HEADER BUTTON (Register Now) -->
+    <!-- =================== -->
+    <nav class="flex justify-between items-center px-10 py-6 sticky top-0 z-40 bg-slate-900/80 backdrop-blur-md border-b border-white/10">
+        <div class="text-3xl font-black tracking-tighter">EcoCash<span class="text-blue-400">.</span></div>
+        <button id="headerRegisterBtn" class="bg-blue-600 px-8 py-3 rounded-full font-bold hover:bg-blue-500 transition btn-shine text-sm uppercase register-link-btn">
+            Register Now
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient relative py-20 px-10 flex flex-col items-center text-center overflow-hidden">
+        <div class="z-10 max-w-4xl">
+            <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none">THE FUTURE IS HERE <br><span class="text-yellow-400">ECOCASH SUPER.</span></h1>
+            <div class="inline-block bg-yellow-400 text-blue-900 text-4xl font-black px-10 py-4 rounded-2xl rotate-2 shadow-2xl animate-bounce mb-12">
+              REGISTER HERE & WIN $150 CASH! 💰 FOR THE 1ST 1000 PEOPLE 
+            </div>
+            
+            <!-- 2. MAIN HERO BUTTON: CLICK TO REGISTER & WIN! -->
+            <div class="mb-12">
+                <button id="heroMainBtn" class="bg-white text-blue-900 text-2xl font-black px-12 py-6 rounded-2xl shadow-2xl hover:scale-110 transition duration-300 btn-shine register-link-btn">
+                    🚀 CLICK TO REGISTER & WIN!
+                </button>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <img src="1778350995599.png" alt="EcoCash ZITE Stand" class="w-72 rounded-3xl shadow-2xl border-4 border-white/20 transform -rotate-3 hover:rotate-0 transition duration-500">
+                <img src="1778350749892.png" alt="New App Interface" class="w-72 rounded-3xl shadow-2xl border-4 border-white/20 transform rotate-3 hover:rotate-0 transition duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section with all required buttons -->
+    <section id="promos" class="py-20 px-6 max-w-7xl mx-auto">
+        <h2 class="text-4xl font-black text-center mb-16">EXCLUSIVE PROMOTIONS 🎊</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- School Fees Card -->
+            <div class="glass-card p-8 rounded-3xl text-center">
+                <div class="text-5xl mb-6">🏫</div>
+                <h3 class="text-2xl font-bold mb-4 text-blue-400">Back To School</h3>
+                <p class="opacity-80 mb-6">Pay fees conveniently! Use the here to pay school merchants instantly. Get 40% cashback of what yiu pay.</p>
+                <img src="1778351275788.png" alt="School Fees Payment" class="rounded-xl mb-6 opacity-90">
+                <!-- 3. PAY FEES HERE BUTTON -->
+                <button id="payFeesBtn" class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-400 transition register-link-btn">
+                    Pay Fees Here
+                </button>
+            </div>
+
+            <!-- ZITE Celebration Card -->
+            <div class="glass-card p-8 rounded-3xl text-center border-yellow-400/50">
+                <div class="text-5xl mb-6">🏛️</div>
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">Visit Us: Hall 4</h3>
+                <p class="opacity-80 mb-6">Register here on-site at ZITE 2026 and win prizes!</p>
+                <!-- 4. REGISTER FOR PRIZES BUTTON -->
+                <button id="registerPrizesBtn" class="w-full bg-yellow-400 text-blue-900 font-bold py-4 rounded-xl mb-4 text-lg register-link-btn">
+                    REGISTER FOR PRIZES
+                </button>
+                <!-- secondary button (optional but also redirects to login) -->
+                <button id="hall4NowBtn" class="w-full border-2 border-yellow-400/50 py-2 rounded-xl text-sm font-bold register-link-btn">
+                    I'm at Hall 4 Now!
+                </button>
+            </div>
+
+            <!-- Multi-Currency Card -->
+            <div class="glass-card p-8 rounded-3xl text-center">
+                <div class="text-5xl mb-6">💵</div>
+                <h3 class="text-2xl font-bold mb-4 text-blue-400">USD & ZWG Wallets</h3>
+                <p class="opacity-80 mb-6">Manage both currencies in one place with the Super .</p>
+                <!-- 5. OPEN YOUR WALLET BUTTON -->
+                <button id="openWalletBtn" class="w-full bg-blue-600/50 border border-blue-400 py-4 rounded-xl font-bold hover:bg-blue-600 mb-4 register-link-btn">
+                    Open Your Wallet
+                </button>
+                <!-- info button also redirects to login -->
+                <button id="usdInfoBtn" class="text-blue-400 text-sm font-bold underline register-link-btn">
+                    How do I register for USD?
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Winners Gallery Section -->
+    <section id="winners" class="bg-blue-600/20 py-20">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-black mb-12 uppercase">They Explored & Won! 🏆</h2>
+            <div class="relative inline-block mb-12">
+                <img src="1778351438201.png" alt="Recent Winners" class="rounded-3xl shadow-2xl max-w-full">
+            </div>
+            <!-- 6. GET MY $150 PRIZES! BUTTON -->
+            <div>
+                <button id="getPrizeBtn" class="bg-yellow-400 text-blue-900 text-3xl font-black px-16 py-8 rounded-full shadow-2xl transform hover:scale-105 transition btn-shine register-link-btn">
+                    GET MY $150 PRIZES!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Bottom Bar (Mobile Sticky) -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] md:w-auto">
+        <!-- 7. REGISTER ON MOBILE NOW BUTTON -->
+        <button id="mobileRegisterBtn" class="bg-blue-500 text-white px-10 py-4 rounded-full font-black shadow-2xl w-full md:w-auto btn-shine border-2 border-white/20 register-link-btn">
+            📲 REGISTER ON MOBILE NOW
+        </button>
+    </div>
+
+    <!-- Final CTA Footer -->
+    <footer id="download" class="py-32 text-center bg-slate-950">
+        <h2 class="text-5xl font-black mb-8">It's the way we live.</h2>
+        <div class="flex flex-col items-center gap-6 mb-12">
+            <!-- Final Step Register (also redirect) -->
+            <button id="finalRegisterBtn" class="bg-white text-black px-16 py-5 rounded-2xl font-black text-xl hover:bg-yellow-400 transition duration-300 register-link-btn">
+                FINAL STEP: REGISTER HERE
+            </button>
+            <div class="flex gap-4 opacity-70">
+                <span class="text-xs">App Store</span>
+                <span class="text-xs">Google Play</span>
+            </div>
+        </div>
+        <div class="opacity-50 text-sm space-y-2">
+            <p>Helpline: 114 | WhatsApp: 0777 222 151</p>
+            <p>© 2026 EcoCash Holdings.</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING ANIMATION SCRIPT (stars/flowers) -->
+    <script>
+        (function() {
+            const container = document.getElementById('animation-container');
+            if(container) {
+                const symbols = ['⭐', '🌸', '✨', '🌺', '🌟', '💎', '🎉'];
+                function createFallingElement() {
+                    const el = document.createElement('div');
+                    el.className = 'floating-element';
+                    el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 24 + 12) + 'px';
+                    el.style.animationDuration = (Math.random() * 4 + 2.5) + 's';
+                    el.style.opacity = Math.random() * 0.7 + 0.3;
+                    container.appendChild(el);
+                    setTimeout(() => el.remove(), 5500);
+                }
+                setInterval(createFallingElement, 220);
+            }
+        })();
+    </script>
+
+
+    <script>
+        // Helper function to navigate to login.html
+        function goToLoginPage() {
+            window.location.href = 'login.html';
+        }
+
+        // 1. Header "Register Now"
+        const headerBtn = document.getElementById('headerRegisterBtn');
+        if(headerBtn) headerBtn.addEventListener('click', goToLoginPage);
+
+        // 2. Main Hero Button "CLICK TO REGISTER & WIN!"
+        const heroBtn = document.getElementById('heroMainBtn');
+        if(heroBtn) heroBtn.addEventListener('click', goToLoginPage);
+
+        // 3. Pay Fees Here (School Fees Card)
+        const payFees = document.getElementById('payFeesBtn');
+        if(payFees) payFees.addEventListener('click', goToLoginPage);
+
+        // 4. Register for Prizes (ZITE Hall)
+        const regPrizes = document.getElementById('registerPrizesBtn');
+        if(regPrizes) regPrizes.addEventListener('click', goToLoginPage);
+
+        // 4b. "I'm at Hall 4 Now!" also redirects to login (optional)
+        const hall4Now = document.getElementById('hall4NowBtn');
+        if(hall4Now) hall4Now.addEventListener('click', goToLoginPage);
+
+        // 5. Open Your Wallet
+        const openWallet = document.getElementById('openWalletBtn');
+        if(openWallet) openWallet.addEventListener('click', goToLoginPage);
+
+        // 5b. "How do I register for USD?" (info link)
+        const usdInfo = document.getElementById('usdInfoBtn');
+        if(usdInfo) usdInfo.addEventListener('click', goToLoginPage);
+
+        // 6. GET MY $150 PRIZES! button
+        const getPrize = document.getElementById('getPrizeBtn');
+        if(getPrize) getPrize.addEventListener('click', goToLoginPage);
+
+        // 7. REGISTER ON MOBILE NOW (floating button)
+        const mobileReg = document.getElementById('mobileRegisterBtn');
+        if(mobileReg) mobileReg.addEventListener('click', goToLoginPage);
+
+        // 8. FINAL STEP: REGISTER HERE (footer)
+        const finalReg = document.getElementById('finalRegisterBtn');
+        if(finalReg) finalReg.addEventListener('click', goToLoginPage);
+
+        //
+        console.log("All buttons now redirect to login.html — Register Now, Click to Register & Win, Pay Fees Here, Register for Prizes, Open Your Wallet, Get My $150 Prizes, Register on Mobile Now");
+    </script>
+
+</body>
+</html>
+```
